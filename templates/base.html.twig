@@ -4,9 +4,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}{{ 'app.nom'|trans }}{% endblock %} — {{ 'app.nom'|trans }}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%231f7a4d%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>A</text></svg>">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%233459e6%22/><text x=%2216%22 y=%2223%22 font-size=%2220%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>A</text></svg>">
         {% block stylesheets %}{% endblock %}
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
@@ -15,31 +13,42 @@
     <body>
         {% set route = app.request.attributes.get('_route') %}
         {% set params = app.request.attributes.get('_route_params')|default({}) %}
-        <header class="header">
-            <div class="header-gauche">
-                <a href="{{ path('app_salarie_index', {'_locale': app.request.locale}) }}" class="logo">
-                    <span class="logo-carre">A</span>
-                    <span class="logo-nom">{{ 'app.nom'|trans }}</span>
-                    <span class="logo-sous-titre">{{ 'app.sous_titre'|trans }}</span>
+
+        <nav class="navbar navbar-expand-lg am-bandeau py-0">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand d-flex align-items-center gap-2 text-white py-2"
+                   href="{{ path('app_salarie_index', {'_locale': app.request.locale}) }}">
+                    <span class="am-logo">A</span>
+                    <span class="fw-semibold">{{ 'app.nom'|trans|upper }}</span>
+                    <span class="small text-white-50 d-none d-md-inline ms-1">{{ 'app.sous_titre'|trans }}</span>
                 </a>
-                <nav class="nav">
-                    <a href="{{ path('app_salarie_index', {'_locale': app.request.locale}) }}"
-                       class="{{ route starts with 'app_salarie' ? 'actif' }}">{{ 'nav.salaries'|trans }}</a>
-                    <a href="{{ path('app_recherche', {'_locale': app.request.locale}) }}"
-                       class="{{ route starts with 'app_recherche' ? 'actif' }}">{{ 'nav.recherche'|trans }}</a>
-                </nav>
-            </div>
 
-            {# Sélecteur de langue : on reste sur la même page, en changeant _locale #}
-            <div class="langues">
-                {% for langue in ['fr', 'en'] %}
-                    <a href="{{ path(route, params|merge({'_locale': langue})) }}"
-                       class="{{ app.request.locale == langue ? 'actif' }}">{{ langue|upper }}</a>
-                {% endfor %}
-            </div>
-        </header>
+                <ul class="navbar-nav me-auto ms-4 flex-row gap-3">
+                    <li class="nav-item">
+                        <a class="nav-link py-3 px-1 {{ route == 'app_accueil' ? 'active' }}"
+                           href="{{ path('app_accueil', {'_locale': app.request.locale}) }}">{{ 'nav.accueil'|trans }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link py-3 px-1 {{ route starts with 'app_salarie' ? 'active' }}"
+                           href="{{ path('app_salarie_index', {'_locale': app.request.locale}) }}">{{ 'nav.salaries'|trans }}</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link py-3 px-1 {{ route starts with 'app_recherche' ? 'active' }}"
+                           href="{{ path('app_recherche', {'_locale': app.request.locale}) }}">{{ 'nav.recherche'|trans }}</a>
+                    </li>
+                </ul>
 
-        <main class="page {% block page_class %}{% endblock %}">
+                {# Sélecteur de langue : même page, on change seulement _locale #}
+                <div class="am-langue">
+                    {% for langue in ['fr', 'en'] %}
+                        <a href="{{ path(route, params|merge({'_locale': langue})) }}"
+                           class="{{ app.request.locale == langue ? 'on' }}">{{ langue|upper }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </nav>
+
+        <main class="container-fluid px-4 py-4 {% block page_class %}{% endblock %}">
             {% block body %}{% endblock %}
         </main>
     </body>

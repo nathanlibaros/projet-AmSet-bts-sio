@@ -1,48 +1,56 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ salarie.prenom }} {{ salarie.nom }}{% endblock %}
-{% block page_class %}page-etroite{% endblock %}
 
 {% block body %}
-    <a href="{{ path('app_salarie_index') }}" class="retour">← {{ 'action.retour_liste'|trans }}</a>
+    <a href="{{ path('app_salarie_index') }}" class="small d-inline-block mb-3">← {{ 'action.retour_liste'|trans }}</a>
 
-    <div class="fiche-entete">
-        <div class="fiche-identite">
-            <div class="avatar">{{ salarie.prenom|first|upper }}{{ salarie.nom|first|upper }}</div>
-            <div>
-                <h1>{{ (salarie.civilite == 'Madame' ? 'civilite.abrege_madame' : 'civilite.abrege_monsieur')|trans }} {{ salarie.prenom }} {{ salarie.nom }}</h1>
-                <p class="sous-titre">{{ 'salarie.site_de'|trans({'%site%': salarie.site ? salarie.site.nom : '—'}) }}</p>
+    <div class="card mb-3">
+        <div class="card-body d-flex align-items-center justify-content-between flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="initiales">{{ salarie.prenom|first|upper }}{{ salarie.nom|first|upper }}</div>
+                <div>
+                    <div class="h5 mb-0 titre">
+                        {{ (salarie.civilite == 'Madame' ? 'civilite.abrege_madame' : 'civilite.abrege_monsieur')|trans }}
+                        {{ salarie.prenom }} {{ salarie.nom }}
+                    </div>
+                    <div class="text-secondary small">{{ 'salarie.site_de'|trans({'%site%': salarie.site ? salarie.site.nom : '—'}) }}</div>
+                </div>
+            </div>
+            <a href="{{ path('app_salarie_edit', {'id': salarie.id}) }}" class="btn btn-primary btn-sm">{{ 'action.modifier'|trans }}</a>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-7">
+            <div class="card h-100">
+                <div class="card-header">{{ 'salarie.bloc_coordonnees'|trans }}</div>
+                <div class="card-body py-2">
+                    <div class="ligne-info"><span>{{ 'champ.email'|trans }}</span><span class="mono">{{ salarie.email }}</span></div>
+                    <div class="ligne-info"><span>{{ 'champ.telephone'|trans }}</span><span class="mono">{{ salarie.telephone ?: '—' }}</span></div>
+                    <div class="ligne-info"><span>{{ 'champ.adresse'|trans }}</span><span>{{ salarie.adresse ?: '—' }}</span></div>
+                    <div class="ligne-info"><span>{{ 'champ.code_postal'|trans }}</span><span>{{ salarie.codePostal ?: '—' }}</span></div>
+                    <div class="ligne-info"><span>{{ 'champ.ville'|trans }}</span><span>{{ salarie.ville ?: '—' }}</span></div>
+                    <div class="ligne-info"><span>{{ 'champ.site'|trans }}</span><span>{{ salarie.site ? salarie.site.nom }}</span></div>
+                </div>
             </div>
         </div>
-        <a href="{{ path('app_salarie_edit', {'id': salarie.id}) }}" class="btn btn-vert">{{ 'action.modifier'|trans }}</a>
+
+        <div class="col-lg-5">
+            <div class="card h-100">
+                <div class="card-header">{{ 'salarie.bloc_competences'|trans }}</div>
+                <div class="card-body">
+                    {% for competence in salarie.competences %}
+                        <span class="etiq etiq-grande">{{ competence.libelleTraduit(app.request.locale) }}</span>
+                    {% else %}
+                        <span class="text-secondary">{{ 'salarie.aucune_competence'|trans }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
     </div>
 
-    <div class="grille-2">
-        <section class="carte">
-            <h2>{{ 'salarie.bloc_coordonnees'|trans }}</h2>
-            <div class="infos">
-                <div class="info"><span class="info-label">{{ 'champ.email'|trans }}</span><span>{{ salarie.email }}</span></div>
-                <div class="info"><span class="info-label">{{ 'champ.telephone'|trans }}</span><span>{{ salarie.telephone ?: '—' }}</span></div>
-                <div class="info"><span class="info-label">{{ 'champ.adresse'|trans }}</span><span>{{ salarie.adresse ?: '—' }}</span></div>
-                <div class="info"><span class="info-label">{{ 'champ.code_postal'|trans }}</span><span>{{ salarie.codePostal ?: '—' }}</span></div>
-                <div class="info"><span class="info-label">{{ 'champ.ville'|trans }}</span><span>{{ salarie.ville ?: '—' }}</span></div>
-                <div class="info"><span class="info-label">{{ 'champ.site'|trans }}</span><span>{{ salarie.site ? salarie.site.nom }}</span></div>
-            </div>
-        </section>
-
-        <section class="carte">
-            <h2>{{ 'salarie.bloc_competences'|trans }}</h2>
-            <div class="pastilles">
-                {% for competence in salarie.competences %}
-                    <span class="pastille pastille-grande">{{ competence.libelleTraduit(app.request.locale) }}</span>
-                {% else %}
-                    <span class="discret">{{ 'salarie.aucune_competence'|trans }}</span>
-                {% endfor %}
-            </div>
-        </section>
-    </div>
-
-    <div class="actions">
+    <div class="d-flex justify-content-end">
         {{ include('salarie/_delete_form.html.twig') }}
     </div>
 {% endblock %}

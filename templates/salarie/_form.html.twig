@@ -1,45 +1,32 @@
 {{ form_start(form) }}
-    <section class="carte">
-        <h2>{{ 'salarie.bloc_identite'|trans }}</h2>
-        <div class="form-grille">
-            <div class="champ pleine-largeur">
-                {{ form_label(form.civilite) }}
-                <div class="choix">
-                    {% for choix in form.civilite %}
-                        <div>{{ form_widget(choix) }}{{ form_label(choix) }}</div>
-                    {% endfor %}
-                </div>
-                {{ form_errors(form.civilite) }}
+    <div class="card mb-3">
+        <div class="card-body">
+            <p class="sstitre">{{ 'salarie.bloc_identite'|trans }}</p>
+            <div class="mb-3">{{ form_row(form.civilite) }}</div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">{{ form_row(form.nom) }}</div>
+                <div class="col-md-6">{{ form_row(form.prenom) }}</div>
+                <div class="col-md-6">{{ form_row(form.email) }}</div>
+                <div class="col-md-6">{{ form_row(form.telephone) }}</div>
             </div>
-            <div class="champ">{{ form_label(form.nom) }}{{ form_widget(form.nom) }}{{ form_errors(form.nom) }}</div>
-            <div class="champ">{{ form_label(form.prenom) }}{{ form_widget(form.prenom) }}{{ form_errors(form.prenom) }}</div>
-            <div class="champ">{{ form_label(form.email) }}{{ form_widget(form.email) }}{{ form_errors(form.email) }}</div>
-            <div class="champ">{{ form_label(form.telephone) }}{{ form_widget(form.telephone) }}{{ form_errors(form.telephone) }}</div>
-        </div>
 
-        <h2>{{ 'salarie.bloc_adresse'|trans }}</h2>
-        <div class="form-grille form-grille-3">
-            <div class="champ pleine-largeur">{{ form_label(form.adresse) }}{{ form_widget(form.adresse) }}{{ form_errors(form.adresse) }}</div>
-            <div class="champ">{{ form_label(form.codePostal) }}{{ form_widget(form.codePostal) }}{{ form_errors(form.codePostal) }}</div>
-            <div class="champ">{{ form_label(form.ville) }}{{ form_widget(form.ville) }}{{ form_errors(form.ville) }}</div>
-            <div class="champ">{{ form_label(form.site) }}{{ form_widget(form.site) }}{{ form_errors(form.site) }}</div>
-        </div>
-
-        <h2>{{ 'salarie.bloc_competences'|trans }}</h2>
-        <div class="champ">
-            <div class="choix choix-grille">
-                {% for choix in form.competences %}
-                    <div>{{ form_widget(choix) }}{{ form_label(choix) }}</div>
-                {% endfor %}
+            <p class="sstitre">{{ 'salarie.bloc_adresse'|trans }}</p>
+            <div class="row g-3 mb-4">
+                <div class="col-12">{{ form_row(form.adresse) }}</div>
+                <div class="col-md-4">{{ form_row(form.codePostal) }}</div>
+                <div class="col-md-4">{{ form_row(form.ville) }}</div>
+                <div class="col-md-4">{{ form_row(form.site) }}</div>
             </div>
-            {{ form_errors(form.competences) }}
+
+            <p class="sstitre">{{ 'salarie.bloc_competences'|trans }}</p>
+            {{ form_row(form.competences) }}
         </div>
-    </section>
+    </div>
 
     {{ form_rest(form) }}
 
-    <div class="actions" style="margin-top: 24px;">
-        <a href="{{ path('app_salarie_index') }}" class="btn btn-blanc">{{ 'action.annuler'|trans }}</a>
-        <button class="btn btn-vert">{{ button_label|default('action.enregistrer')|trans }}</button>
+    <div class="d-flex justify-content-end gap-2 mb-4">
+        <a href="{{ path('app_salarie_index') }}" class="btn btn-outline-secondary">{{ 'action.annuler'|trans }}</a>
+        <button class="btn btn-primary">{{ button_label|default('action.enregistrer')|trans }}</button>
     </div>
 {{ form_end(form) }}

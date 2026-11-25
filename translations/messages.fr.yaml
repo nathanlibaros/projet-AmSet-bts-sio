@@ -3,6 +3,7 @@ app:
     sous_titre: Gestion des salariés
 
 nav:
+    accueil: Accueil
     salaries: Salariés
     recherche: Recherche
 
@@ -62,9 +63,24 @@ salarie:
 recherche:
     titre: Recherche de salariés
     sous_titre: Les résultats se mettent à jour à chaque changement de filtre.
+    par_nom: Nom ou prénom
+    placeholder_nom: Rechercher…
     filtres: Filtres
     tous_les_sites: Tous les sites
     reinitialiser: Réinitialiser les filtres
     aucun_resultat: Aucun salarié ne correspond à ces critères.
     erreur: Impossible de charger les résultats.
     resultats: '{0}Aucun résultat|{1}%count% résultat|]1,Inf[ %count% résultats'
+
+accueil:
+    titre: 'Gestion des salariés'
+    intro: "L'outil commun aux services d'Amset pour consulter, tenir à jour et retrouver les salariés des quatre sites."
+    description: 'Les ressources humaines gèrent les fiches, le service commercial retrouve en quelques clics les collaborateurs possédant une compétence donnée sur un site précis.'
+    voir_liste: 'Consulter les salariés'
+    aller_recherche: 'Rechercher par compétence'
+    salaries: 'salariés'
+    sites: 'sites'
+    competences: 'compétences'
+    par_site: 'Effectif par site'
+    par_competence: 'Compétences les plus représentées'
+    nb_salaries: '{0}aucun salarié|{1}%count% salarié|]1,Inf[ %count% salariés'

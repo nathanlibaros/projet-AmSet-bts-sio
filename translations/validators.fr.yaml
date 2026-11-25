@@ -1,2 +1,13 @@
 salarie:
     email_deja_utilise: Cet email est déjà utilisé par un autre salarié.
+
+champ:
+    obligatoire: Ce champ est obligatoire.
+    trop_court: 'Ce champ doit contenir au moins {{ limit }} caractères.'
+    trop_long: 'Ce champ ne peut pas dépasser {{ limit }} caractères.'
+    lettres_seulement: Ce champ ne peut contenir que des lettres, des espaces, des apostrophes et des traits d'union.
+    email_invalide: Cet email n'est pas valide.
+    telephone_invalide: Le numéro de téléphone n'est pas valide (chiffres, espaces, points ou tirets).
+    code_postal_invalide: Le code postal n'est pas valide.
+    choix_invalide: Cette valeur n'est pas autorisée.
+    site_obligatoire: Veuillez choisir un site.

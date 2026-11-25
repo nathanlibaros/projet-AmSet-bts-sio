@@ -15,4 +15,22 @@ class CompetenceRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Competence::class);
     }
+
+    /**
+     * Compétences avec le nombre de salariés qui les possèdent,
+     * de la plus répandue à la moins répandue.
+     *
+     * @return array<int, array{competence: Competence, nb: int}>
+     */
+    public function avecEffectifs(): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('c AS competence', 'COUNT(s.id) AS nb')
+            ->leftJoin('c.salaries', 's')
+            ->groupBy('c.id')
+            ->orderBy('nb', 'DESC')
+            ->addOrderBy('c.libelle', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

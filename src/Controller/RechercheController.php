@@ -23,14 +23,15 @@ class RechercheController extends AbstractController
         SiteRepository $siteRepository,
         CompetenceRepository $competenceRepository,
     ): Response {
-        [$siteId, $competenceIds] = $this->criteres($request);
+        [$siteId, $competenceIds, $nom] = $this->criteres($request);
 
         return $this->render('recherche/index.html.twig', [
             'sites' => $siteRepository->findBy([], ['nom' => 'ASC']),
             'competences' => $competenceRepository->findBy([], ['libelle' => 'ASC']),
             'site_choisi' => $siteId,
             'competences_choisies' => $competenceIds,
-            'salaries' => $salarieRepository->rechercher($siteId, $competenceIds),
+            'nom_cherche' => $nom,
+            'salaries' => $salarieRepository->rechercher($siteId, $competenceIds, $nom),
         ]);
     }
 
@@ -41,17 +42,17 @@ class RechercheController extends AbstractController
     #[Route('/resultats', name: 'app_recherche_resultats', methods: ['GET'])]
     public function resultats(Request $request, SalarieRepository $salarieRepository): Response
     {
-        [$siteId, $competenceIds] = $this->criteres($request);
+        [$siteId, $competenceIds, $nom] = $this->criteres($request);
 
         return $this->render('recherche/_resultats.html.twig', [
-            'salaries' => $salarieRepository->rechercher($siteId, $competenceIds),
+            'salaries' => $salarieRepository->rechercher($siteId, $competenceIds, $nom),
         ]);
     }
 
     /**
-     * Lit les critères envoyés dans l'URL : ?site=1&competences[]=2&competences[]=5
+     * Lit les critères envoyés dans l'URL : ?nom=ber&site=1&competences[]=2&competences[]=5
      *
-     * @return array{0: int|null, 1: int[]}
+     * @return array{0: int|null, 1: int[], 2: string|null}
      */
     private function criteres(Request $request): array
     {
@@ -63,6 +64,8 @@ class RechercheController extends AbstractController
             (array) $request->query->all('competences')
         )));
 
-        return [$siteId, $competenceIds];
+        $nom = trim((string) $request->query->get('nom', '')) ?: null;
+
+        return [$siteId, $competenceIds, $nom];
     }
 }

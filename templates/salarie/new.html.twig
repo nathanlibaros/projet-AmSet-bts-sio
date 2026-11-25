@@ -1,11 +1,10 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ 'salarie.titre_nouveau'|trans }}{% endblock %}
-{% block page_class %}page-etroite{% endblock %}
 
 {% block body %}
-    <a href="{{ path('app_salarie_index') }}" class="retour">← {{ 'action.retour_liste'|trans }}</a>
-    <h1>{{ 'salarie.titre_nouveau'|trans }}</h1>
+    <a href="{{ path('app_salarie_index') }}" class="small d-inline-block mb-2">← {{ 'action.retour_liste'|trans }}</a>
+    <h1 class="h4 mb-3">{{ 'salarie.titre_nouveau'|trans }}</h1>
 
     {{ include('salarie/_form.html.twig') }}
 {% endblock %}

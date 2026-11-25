@@ -16,43 +16,63 @@ class Salarie
 {
     public const CIVILITES = ['Monsieur', 'Madame'];
 
+    /** Lettres (avec accents), espaces, apostrophes et traits d'union. */
+    private const MOTIF_TEXTE = "/^[\p{L}][\p{L}\s'\-]*$/u";
+
+    /** Chiffres, avec un + possible au début, et espaces, points ou tirets comme séparateurs. */
+    private const MOTIF_TELEPHONE = '/^\+?[0-9][0-9 .\-]{7,19}$/';
+
+    /** Code postal international : lettres et chiffres, espace ou tiret possible. */
+    private const MOTIF_CODE_POSTAL = '/^[A-Za-z0-9][A-Za-z0-9 \-]{2,9}$/';
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(name: 'id_salarie')]
     private ?int $id = null;
 
     #[ORM\Column(length: 50)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(message: 'champ.obligatoire')]
+    #[Assert\Length(min: 2, max: 50, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
+    #[Assert\Regex(pattern: self::MOTIF_TEXTE, message: 'champ.lettres_seulement')]
     private ?string $nom = null;
 
     #[ORM\Column(length: 50)]
-    #[Assert\NotBlank]
+    #[Assert\NotBlank(message: 'champ.obligatoire')]
+    #[Assert\Length(min: 2, max: 50, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
+    #[Assert\Regex(pattern: self::MOTIF_TEXTE, message: 'champ.lettres_seulement')]
     private ?string $prenom = null;
 
     #[ORM\Column(length: 8)]
-    #[Assert\Choice(choices: self::CIVILITES)]
+    #[Assert\NotBlank(message: 'champ.obligatoire')]
+    #[Assert\Choice(choices: self::CIVILITES, message: 'champ.choix_invalide')]
     private ?string $civilite = null;
 
     #[ORM\Column(length: 150, unique: true)]
-    #[Assert\NotBlank]
-    #[Assert\Email]
+    #[Assert\NotBlank(message: 'champ.obligatoire')]
+    #[Assert\Email(message: 'champ.email_invalide')]
+    #[Assert\Length(max: 150, maxMessage: 'champ.trop_long')]
     private ?string $email = null;
 
     #[ORM\Column(length: 20, nullable: true)]
+    #[Assert\Regex(pattern: self::MOTIF_TELEPHONE, message: 'champ.telephone_invalide')]
     private ?string $telephone = null;
 
     #[ORM\Column(length: 150, nullable: true)]
+    #[Assert\Length(min: 5, max: 150, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
     private ?string $adresse = null;
 
     #[ORM\Column(name: 'code_postal', length: 10, nullable: true)]
+    #[Assert\Regex(pattern: self::MOTIF_CODE_POSTAL, message: 'champ.code_postal_invalide')]
     private ?string $codePostal = null;
 
     #[ORM\Column(length: 50, nullable: true)]
+    #[Assert\Length(min: 2, max: 50, minMessage: 'champ.trop_court', maxMessage: 'champ.trop_long')]
+    #[Assert\Regex(pattern: self::MOTIF_TEXTE, message: 'champ.lettres_seulement')]
     private ?string $ville = null;
 
     #[ORM\ManyToOne(targetEntity: Site::class, inversedBy: 'salaries')]
     #[ORM\JoinColumn(name: 'id_site', referencedColumnName: 'id_site', nullable: false)]
-    #[Assert\NotNull]
+    #[Assert\NotNull(message: 'champ.site_obligatoire')]
     private ?Site $site = null;
 
     /** @var Collection<int, Competence> */

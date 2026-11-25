@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'accueil.titre'|trans }}{% endblock %}
+
+{% block body %}
+    {# --- Titre et présentation --- #}
+    <div class="text-center mb-5 mt-3">
+        <h1 class="display-1 mb-3">{{ 'app.nom'|trans|upper }}</h1>
+        <p class="lead mb-1">{{ 'accueil.intro'|trans }}</p>
+        <p class="mb-0 mx-auto" style="max-width: 820px;">{{ 'accueil.description'|trans }}</p>
+    </div>
+
+    {# --- Les deux tableaux --- #}
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">{{ 'accueil.par_site'|trans }}</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <tbody>
+                        {% for ligne in effectifs %}
+                            <tr>
+                                <td>{{ ligne.nom }}</td>
+                                <td class="text-end">
+                                    <a href="{{ path('app_recherche') }}?site={{ ligne.id }}" class="etiq">
+                                        {{ 'accueil.nb_salaries'|trans({'%count%': ligne.nb}) }}
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">{{ 'accueil.par_competence'|trans }}</div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <tbody>
+                        {% for ligne in competences %}
+                            <tr>
+                                <td>{{ ligne.competence.libelleTraduit(app.request.locale) }}</td>
+                                <td class="text-end">
+                                    <a href="{{ path('app_recherche') }}?competences[]={{ ligne.competence.id }}" class="etiq">
+                                        {{ 'accueil.nb_salaries'|trans({'%count%': ligne.nb}) }}
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# --- Chiffres clés, sous les tableaux --- #}
+    <div class="row g-3 justify-content-center mt-4 mb-3">
+        <div class="col-6 col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body py-3">
+                    <div class="h2 mb-0">{{ nb_salaries }}</div>
+                    <div class="small text-secondary">{{ 'accueil.salaries'|trans }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body py-3">
+                    <div class="h2 mb-0">{{ nb_sites }}</div>
+                    <div class="small text-secondary">{{ 'accueil.sites'|trans }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-center h-100">
+                <div class="card-body py-3">
+                    <div class="h2 mb-0">{{ nb_competences }}</div>
+                    <div class="small text-secondary">{{ 'accueil.competences'|trans }}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

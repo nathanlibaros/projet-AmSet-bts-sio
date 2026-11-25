@@ -17,18 +17,27 @@ class SalarieRepository extends ServiceEntityRepository
     }
 
     /**
-     * Recherche par site et/ou compétences.
+     * Recherche par nom, site et/ou compétences.
      * Un salarié est retourné s'il possède AU MOINS une des compétences cochées.
      *
      * @param int[] $competenceIds
      * @return Salarie[]
      */
-    public function rechercher(?int $siteId, array $competenceIds = []): array
+    public function rechercher(?int $siteId, array $competenceIds = [], ?string $nom = null): array
     {
         $qb = $this->createQueryBuilder('s')
             ->leftJoin('s.site', 'si')->addSelect('si')
             ->leftJoin('s.competences', 'c')->addSelect('c')
             ->orderBy('s.nom', 'ASC');
+
+        // Recherche sur le nom ou le prénom, sans tenir compte de la casse ni des espaces
+        if ($nom) {
+            $qb->andWhere($qb->expr()->orX(
+                   $qb->expr()->like('LOWER(s.nom)', ':nom'),
+                   $qb->expr()->like('LOWER(s.prenom)', ':nom')
+               ))
+               ->setParameter('nom', '%' . mb_strtolower(trim($nom)) . '%');
+        }
 
         if ($siteId) {
             $qb->andWhere('si.id = :site')->setParameter('site', $siteId);

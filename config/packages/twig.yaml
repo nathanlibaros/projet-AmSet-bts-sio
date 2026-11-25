@@ -1,5 +1,8 @@
 twig:
     file_name_pattern: '*.twig'
+    # Thème Bootstrap 5 : les champs générés par Symfony sortent directement
+    # avec les classes form-control / form-select / form-check et les erreurs en rouge.
+    form_themes: ['bootstrap_5_layout.html.twig']
 
 when@test:
     twig:

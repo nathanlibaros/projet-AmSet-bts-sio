@@ -3,47 +3,52 @@
 {% block title %}{{ 'recherche.titre'|trans }}{% endblock %}
 
 {% block body %}
-    <div class="recherche">
-        <aside class="carte filtres">
-            <h2>{{ 'recherche.filtres'|trans }}</h2>
+    <div class="row g-4">
+        <div class="col-lg-3">
+            <div class="card">
+                <div class="card-header">{{ 'recherche.filtres'|trans }}</div>
+                <div class="card-body">
+                    <form id="form-recherche"
+                          data-url="{{ path('app_recherche_resultats') }}"
+                          data-erreur="{{ 'recherche.erreur'|trans }}">
+                        <label class="form-label" for="filtre-nom">{{ 'recherche.par_nom'|trans }}</label>
+                        <input type="search" class="form-control mb-3" id="filtre-nom" name="nom"
+                               value="{{ nom_cherche }}" autocomplete="off"
+                               placeholder="{{ 'recherche.placeholder_nom'|trans }}">
 
-            <form id="form-recherche" data-url="{{ path('app_recherche_resultats') }}" data-erreur="{{ 'recherche.erreur'|trans }}">
-                <div class="champ">
-                    <label for="filtre-site">{{ 'champ.site'|trans }}</label>
-                    <select id="filtre-site" name="site">
-                        <option value="">{{ 'recherche.tous_les_sites'|trans }}</option>
-                        {% for site in sites %}
-                            <option value="{{ site.id }}" {{ site.id == site_choisi ? 'selected' }}>{{ site.nom }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
+                        <label class="form-label" for="filtre-site">{{ 'champ.site'|trans }}</label>
+                        <select class="form-select mb-3" id="filtre-site" name="site">
+                            <option value="">{{ 'recherche.tous_les_sites'|trans }}</option>
+                            {% for site in sites %}
+                                <option value="{{ site.id }}" {{ site.id == site_choisi ? 'selected' }}>{{ site.nom }}</option>
+                            {% endfor %}
+                        </select>
 
-                <div class="champ">
-                    <span class="titre-champ">{{ 'champ.competences'|trans }}</span>
-                    <div class="choix choix-colonne">
+                        <label class="form-label">{{ 'champ.competences'|trans }}</label>
                         {% for competence in competences %}
-                            <div>
-                                <input type="checkbox" id="comp-{{ competence.id }}" name="competences[]" value="{{ competence.id }}"
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="comp-{{ competence.id }}"
+                                       name="competences[]" value="{{ competence.id }}"
                                        {{ competence.id in competences_choisies ? 'checked' }}>
-                                <label for="comp-{{ competence.id }}">{{ competence.libelleTraduit(app.request.locale) }}</label>
+                                <label class="form-check-label" for="comp-{{ competence.id }}">
+                                    {{ competence.libelleTraduit(app.request.locale) }}
+                                </label>
                             </div>
                         {% endfor %}
-                    </div>
+
+                        <button type="reset" class="btn btn-link btn-sm p-0 mt-3">{{ 'recherche.reinitialiser'|trans }}</button>
+                    </form>
                 </div>
-
-                <button type="reset" class="lien-reset">{{ 'recherche.reinitialiser'|trans }}</button>
-            </form>
-        </aside>
-
-        <section class="resultats-zone">
-            <div>
-                <h1>{{ 'recherche.titre'|trans }}</h1>
-                <p class="sous-titre">{{ 'recherche.sous_titre'|trans }}</p>
             </div>
+        </div>
+
+        <div class="col-lg-9">
+            <h1 class="h4 mb-1">{{ 'recherche.titre'|trans }}</h1>
+            <p class="text-secondary small mb-3">{{ 'recherche.sous_titre'|trans }}</p>
 
             <div id="resultats">
                 {{ include('recherche/_resultats.html.twig') }}
             </div>
-        </section>
+        </div>
     </div>
 {% endblock %}

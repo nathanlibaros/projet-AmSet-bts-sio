@@ -32,13 +32,37 @@ class SalarieType extends AbstractType
                 'choices' => ['civilite.monsieur' => 'Monsieur', 'civilite.madame' => 'Madame'],
                 'expanded' => true,
             ])
-            ->add('nom', null, ['label' => 'champ.nom'])
-            ->add('prenom', null, ['label' => 'champ.prenom'])
-            ->add('email', EmailType::class, ['label' => 'champ.email'])
-            ->add('telephone', TelType::class, ['label' => 'champ.telephone', 'required' => false])
-            ->add('adresse', null, ['label' => 'champ.adresse'])
-            ->add('codePostal', null, ['label' => 'champ.code_postal'])
-            ->add('ville', null, ['label' => 'champ.ville'])
+            // Les attributs HTML ci-dessous bloquent les saisies évidentes côté
+            // navigateur ; la vraie validation reste celle de l'entité, côté serveur.
+            ->add('nom', null, [
+                'label' => 'champ.nom',
+                'attr' => ['maxlength' => 50, 'autocomplete' => 'family-name'],
+            ])
+            ->add('prenom', null, [
+                'label' => 'champ.prenom',
+                'attr' => ['maxlength' => 50, 'autocomplete' => 'given-name'],
+            ])
+            ->add('email', EmailType::class, [
+                'label' => 'champ.email',
+                'attr' => ['maxlength' => 150, 'autocomplete' => 'email'],
+            ])
+            ->add('telephone', TelType::class, [
+                'label' => 'champ.telephone',
+                'required' => false,
+                'attr' => ['maxlength' => 20, 'inputmode' => 'tel', 'placeholder' => '06 12 34 56 78'],
+            ])
+            ->add('adresse', null, [
+                'label' => 'champ.adresse',
+                'attr' => ['maxlength' => 150],
+            ])
+            ->add('codePostal', null, [
+                'label' => 'champ.code_postal',
+                'attr' => ['maxlength' => 10],
+            ])
+            ->add('ville', null, [
+                'label' => 'champ.ville',
+                'attr' => ['maxlength' => 50],
+            ])
             ->add('site', EntityType::class, [
                 'label' => 'champ.site',
                 'class' => Site::class,

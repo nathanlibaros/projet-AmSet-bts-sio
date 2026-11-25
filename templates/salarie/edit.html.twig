@@ -1,15 +1,14 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ 'salarie.titre_modifier'|trans }}{% endblock %}
-{% block page_class %}page-etroite{% endblock %}
 
 {% block body %}
-    <a href="{{ path('app_salarie_show', {'id': salarie.id}) }}" class="retour">← {{ 'action.retour_fiche'|trans }}</a>
-    <h1>{{ 'salarie.titre_modifier'|trans }}</h1>
+    <a href="{{ path('app_salarie_show', {'id': salarie.id}) }}" class="small d-inline-block mb-2">← {{ 'action.retour_fiche'|trans }}</a>
+    <h1 class="h4 mb-3">{{ 'salarie.titre_modifier'|trans }}</h1>
 
     {{ include('salarie/_form.html.twig', {'button_label': 'action.enregistrer_modifs'}) }}
 
-    <div class="actions">
+    <div class="d-flex justify-content-end">
         {{ include('salarie/_delete_form.html.twig') }}
     </div>
 {% endblock %}

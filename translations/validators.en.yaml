@@ -1,2 +1,13 @@
 salarie:
     email_deja_utilise: This email is already used by another employee.
+
+champ:
+    obligatoire: This field is required.
+    trop_court: 'This field must be at least {{ limit }} characters long.'
+    trop_long: 'This field cannot be longer than {{ limit }} characters.'
+    lettres_seulement: This field may only contain letters, spaces, apostrophes and hyphens.
+    email_invalide: This email is not valid.
+    telephone_invalide: This phone number is not valid (digits, spaces, dots or hyphens).
+    code_postal_invalide: This postcode is not valid.
+    choix_invalide: This value is not allowed.
+    site_obligatoire: Please choose an office.

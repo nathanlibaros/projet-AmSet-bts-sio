@@ -3,6 +3,7 @@ app:
     sous_titre: Employee management
 
 nav:
+    accueil: Home
     salaries: Employees
     recherche: Search
 
@@ -62,9 +63,24 @@ salarie:
 recherche:
     titre: Employee search
     sous_titre: Results update automatically whenever a filter changes.
+    par_nom: Last or first name
+    placeholder_nom: Search…
     filtres: Filters
     tous_les_sites: All offices
     reinitialiser: Reset filters
     aucun_resultat: No employee matches these criteria.
     erreur: Results could not be loaded.
     resultats: '{0}No result|{1}%count% result|]1,Inf[ %count% results'
+
+accueil:
+    titre: 'Employee management'
+    intro: 'The shared tool for Amset departments to view, maintain and find employees across the four offices.'
+    description: 'Human resources keep the records up to date, while the sales department finds in a few clicks the staff holding a given skill at a given office.'
+    voir_liste: 'View employees'
+    aller_recherche: 'Search by skill'
+    salaries: 'employees'
+    sites: 'offices'
+    competences: 'skills'
+    par_site: 'Headcount per office'
+    par_competence: 'Most common skills'
+    nb_salaries: '{0}no employee|{1}%count% employee|]1,Inf[ %count% employees'
