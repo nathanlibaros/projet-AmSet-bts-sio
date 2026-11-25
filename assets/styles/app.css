@@ -1,5 +1,5 @@
 /* =========================================================
-   Amset — compléments au thème Bootstrap en place (Zephyr).
+   Amset — compléments au thème Bootstrap en place (Cerulean).
    Le thème fournit la palette, la typo et les composants ;
    ce fichier n'ajoute que ce qui lui manque pour notre appli.
    Tout est écrit avec les variables du thème, donc ces styles
@@ -8,6 +8,7 @@
 
 /* ----- Bandeau du haut ----- */
 .am-bandeau { background: var(--bs-primary); }
+.am-bandeau .navbar-brand, .am-bandeau .nav-link { text-shadow: none; }
 .am-bandeau .navbar-brand { letter-spacing: .02em; }
 .am-bandeau .nav-link { color: rgba(255, 255, 255, .78); border-bottom: 2px solid transparent; border-radius: 0; }
 .am-bandeau .nav-link:hover { color: #fff; }
