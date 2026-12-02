@@ -84,3 +84,7 @@ accueil:
     par_site: 'Effectif par site'
     par_competence: 'Compétences les plus représentées'
     nb_salaries: '{0}aucun salarié|{1}%count% salarié|]1,Inf[ %count% salariés'
+
+aide:
+    email: "Proposé automatiquement à partir du prénom, du nom et du site."
+    ville: "Complétée depuis le code postal quand le service est disponible."

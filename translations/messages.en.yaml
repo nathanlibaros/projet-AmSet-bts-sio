@@ -84,3 +84,7 @@ accueil:
     par_site: 'Headcount per office'
     par_competence: 'Most common skills'
     nb_salaries: '{0}no employee|{1}%count% employee|]1,Inf[ %count% employees'
+
+aide:
+    email: "Suggested automatically from the first name, last name and office."
+    ville: "Filled in from the postcode when the service is available."

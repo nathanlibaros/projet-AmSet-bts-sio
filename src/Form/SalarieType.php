@@ -44,24 +44,24 @@ class SalarieType extends AbstractType
             ])
             ->add('email', EmailType::class, [
                 'label' => 'champ.email',
-                'attr' => ['maxlength' => 150, 'autocomplete' => 'email'],
+                'attr' => ['maxlength' => 150, 'autocomplete' => 'off'],
             ])
             ->add('telephone', TelType::class, [
                 'label' => 'champ.telephone',
                 'required' => false,
-                'attr' => ['maxlength' => 20, 'inputmode' => 'tel', 'placeholder' => '06 12 34 56 78'],
+                'attr' => ['maxlength' => 20, 'inputmode' => 'tel', 'autocomplete' => 'off', 'placeholder' => '06 12 34 56 78'],
             ])
             ->add('adresse', null, [
                 'label' => 'champ.adresse',
-                'attr' => ['maxlength' => 150],
+                'attr' => ['maxlength' => 150, 'autocomplete' => 'off'],
             ])
             ->add('codePostal', null, [
                 'label' => 'champ.code_postal',
-                'attr' => ['maxlength' => 10],
+                'attr' => ['maxlength' => 10, 'autocomplete' => 'off'],
             ])
             ->add('ville', null, [
                 'label' => 'champ.ville',
-                'attr' => ['maxlength' => 50],
+                'attr' => ['maxlength' => 50, 'autocomplete' => 'off'],
             ])
             ->add('site', EntityType::class, [
                 'label' => 'champ.site',
